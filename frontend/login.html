@@ -23,6 +23,11 @@ button{
 padding:10px 20px;
 }
 
+#error{
+color:red;
+margin-top:15px;
+}
+
 </style>
 
 </head>
@@ -31,11 +36,11 @@ padding:10px 20px;
 
 <h1>Iniciar Sesión</h1>
 
-<form method="POST">
+<form id="loginForm">
 
 <input
 type="text"
-name="username"
+id="username"
 placeholder="Usuario"
 required>
 
@@ -43,7 +48,7 @@ required>
 
 <input
 type="password"
-name="password"
+id="password"
 placeholder="Contraseña"
 required>
 
@@ -54,6 +59,57 @@ Ingresar
 </button>
 
 </form>
+
+<div id="error"></div>
+
+<script>
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+let username =
+document.getElementById("username").value;
+
+let password =
+document.getElementById("password").value;
+
+let respuesta =
+await fetch(
+"https://flask-proyect-render-vercel.onrender.com/api/login",
+{
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+username:username,
+password:password
+})
+}
+);
+
+let data =
+await respuesta.json();
+
+if(data.success){
+
+window.location.href =
+"principal.html";
+
+}else{
+
+document.getElementById("error").innerHTML =
+data.error;
+
+}
+
+});
+
+</script>
 
 </body>
 
