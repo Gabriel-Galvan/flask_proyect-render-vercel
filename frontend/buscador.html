@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Buscador de Productos</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+margin-top:50px;
+}
+
+input{
+padding:10px;
+width:250px;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+}
+
+#resultado{
+margin-top:20px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Buscar Producto</h1>
+
+<input
+type="text"
+id="codigo"
+placeholder="Ingrese código">
+
+<button onclick="buscarProducto()">
+Buscar
+</button>
+
+<div id="resultado"></div>
+
+<br>
+
+<a href="principal.html">
+<button>
+Regresar
+</button>
+</a>
+
+<script>
+
+async function buscarProducto(){
+
+let codigo =
+document.getElementById("codigo").value;
+
+let respuesta =
+await fetch("https://TU-BACKEND.onrender.com/api/buscar_producto",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+codigo:codigo
+})
+
+});
+
+let data =
+await respuesta.json();
+
+let resultado =
+document.getElementById("resultado");
+
+if(data.error){
+
+resultado.innerHTML =
+"<h3>Producto no encontrado</h3>";
+
+}else{
+
+resultado.innerHTML = `
+<h3>${data.nombre}</h3>
+<p><b>Código:</b> ${data.codigo}</p>
+<p><b>Descripción:</b> ${data.descripcion}</p>
+<p><b>Precio:</b> S/ ${data.precio}</p>
+<p><b>Stock:</b> ${data.stock}</p>
+<p><b>Categoría:</b> ${data.categoria}</p>
+`;
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
